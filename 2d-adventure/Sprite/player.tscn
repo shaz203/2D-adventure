@@ -1,0 +1,363 @@
+[gd_scene format=3 uid="uid://clu7giol2yjyq"]
+
+[ext_resource type="Script" uid="uid://cno6mlvsqmpap" path="res://Sprite/player.gd" id="1_3sarv"]
+[ext_resource type="Texture2D" uid="uid://djlyvjq2nmu7c" path="res://Sprite/player_sprite/idel.png" id="2_0vqlq"]
+[ext_resource type="Texture2D" uid="uid://bgx53km6dbxre" path="res://Sprite/player_sprite/run1.png" id="2_1a6ne"]
+[ext_resource type="Texture2D" uid="uid://chjffgspi44xy" path="res://Sprite/player_sprite/inair1.png" id="2_ryhho"]
+[ext_resource type="Texture2D" uid="uid://677d3rfwa24g" path="res://Sprite/player_sprite/run2.png" id="3_cukqm"]
+[ext_resource type="Texture2D" uid="uid://c4wo1etkxw8il" path="res://Sprite/player_sprite/inair2.png" id="3_omf5d"]
+[ext_resource type="Texture2D" uid="uid://dt84w6uq6qy4u" path="res://Sprite/player_sprite/run3.png" id="4_22dr8"]
+[ext_resource type="Texture2D" uid="uid://dt7155ji265gl" path="res://Sprite/player_sprite/inair3.png" id="4_gdw74"]
+[ext_resource type="Texture2D" uid="uid://d1bdne8a53j4s" path="res://Sprite/player_sprite/run4.png" id="5_n5e3l"]
+[ext_resource type="Texture2D" uid="uid://c4588bbpauycu" path="res://Sprite/player_sprite/jump.png" id="5_x87gq"]
+[ext_resource type="Texture2D" uid="uid://bscntn2yhwql4" path="res://Sprite/player_sprite/attack.png" id="11_omf5d"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ryhho"]
+radius = 12.0
+height = 150.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nucj2"]
+animations = [{
+"frames": [{
+"duration": 5.0,
+"texture": ExtResource("11_omf5d")
+}],
+"loop": true,
+"name": &"attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ryhho")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_omf5d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_gdw74")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_omf5d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_ryhho")
+}],
+"loop": true,
+"name": &"inair",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_x87gq")
+}],
+"loop": true,
+"name": &"jumping",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_1a6ne")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_cukqm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_22dr8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_n5e3l")
+}],
+"loop": true,
+"name": &"running",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_0vqlq")
+}],
+"loop": true,
+"name": &"waiting",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ryhho"]
+size = Vector2(91, 149.5)
+
+[sub_resource type="Animation" id="Animation_omf5d"]
+resource_name = "Idele"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"waiting"]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"", 1.0, false],
+"method": &"play"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_gdw74"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"attack"]
+}
+
+[sub_resource type="Animation" id="Animation_x87gq"]
+resource_name = "attack"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"attack"]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"", 1.0, false],
+"method": &"play"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_iwv0d"]
+resource_name = "in_air"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"inair"]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"", 1.0, false],
+"method": &"play"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_5o8wo"]
+resource_name = "jumping"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"jumping"]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"", 1.0, false],
+"method": &"play"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_s2p8c"]
+resource_name = "running"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"running"]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"", 1.0, false],
+"method": &"play"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xj2e6"]
+_data = {
+&"Idele": SubResource("Animation_omf5d"),
+&"RESET": SubResource("Animation_gdw74"),
+&"attack": SubResource("Animation_x87gq"),
+&"in_air": SubResource("Animation_iwv0d"),
+&"jumping": SubResource("Animation_5o8wo"),
+&"running": SubResource("Animation_s2p8c")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_srj4v"]
+animation = &"Idele"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_pk0is"]
+animation = &"attack"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_rvn7l"]
+animation = &"in_air"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4svba"]
+animation = &"running"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_jhiyf"]
+advance_mode = 2
+advance_condition = &"is_moving"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_isigq"]
+advance_mode = 2
+advance_condition = &"idle"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_jabbt"]
+advance_mode = 2
+advance_condition = &"attack"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_srkow"]
+advance_mode = 2
+advance_condition = &"idle"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_oyc3v"]
+advance_mode = 2
+advance_condition = &"in_air"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_88ul2"]
+advance_mode = 2
+advance_condition = &"idle"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_6g1r8"]
+advance_mode = 2
+advance_condition = &"attack"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_omf5d"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_gdw74"]
+advance_mode = 2
+advance_condition = &"in_air"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_x87gq"]
+advance_mode = 2
+advance_condition = &"is_moving"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_iwv0d"]
+advance_mode = 2
+advance_condition = &"is_moving"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_ye3so"]
+states/Idele/node = SubResource("AnimationNodeAnimation_srj4v")
+states/Idele/position = Vector2(361, 90)
+states/attack/node = SubResource("AnimationNodeAnimation_pk0is")
+states/attack/position = Vector2(361, 198)
+states/in_air/node = SubResource("AnimationNodeAnimation_rvn7l")
+states/in_air/position = Vector2(355, -69)
+states/running/node = SubResource("AnimationNodeAnimation_4svba")
+states/running/position = Vector2(554, 90)
+transitions = ["Idele", "running", SubResource("AnimationNodeStateMachineTransition_jhiyf"), "running", "Idele", SubResource("AnimationNodeStateMachineTransition_isigq"), "Idele", "attack", SubResource("AnimationNodeStateMachineTransition_jabbt"), "attack", "Idele", SubResource("AnimationNodeStateMachineTransition_srkow"), "Idele", "in_air", SubResource("AnimationNodeStateMachineTransition_oyc3v"), "in_air", "Idele", SubResource("AnimationNodeStateMachineTransition_88ul2"), "running", "attack", SubResource("AnimationNodeStateMachineTransition_6g1r8"), "Start", "Idele", SubResource("AnimationNodeStateMachineTransition_omf5d"), "running", "in_air", SubResource("AnimationNodeStateMachineTransition_gdw74"), "in_air", "running", SubResource("AnimationNodeStateMachineTransition_x87gq"), "attack", "running", SubResource("AnimationNodeStateMachineTransition_iwv0d")]
+graph_offset = Vector2(-82, 36)
+
+[node name="Player" type="CharacterBody2D" unique_id=1986175439]
+collision_mask = 6
+slide_on_ceiling = false
+script = ExtResource("1_3sarv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1748651519]
+position = Vector2(11, 0)
+shape = SubResource("CapsuleShape2D_ryhho")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1722826314]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=182877051]
+position = Vector2(2.3841858e-07, -2.019484e-28)
+scale = Vector2(0.1, 0.1)
+sprite_frames = SubResource("SpriteFrames_nucj2")
+animation = &"attack"
+
+[node name="sword" type="Area2D" parent="." unique_id=675537298 groups=["Player_attack"]]
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="sword" unique_id=555942823]
+position = Vector2(84.5, -2.75)
+shape = SubResource("RectangleShape2D_ryhho")
+disabled = true
+
+[node name="Timer" type="Timer" parent="sword" unique_id=1012328657]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1207132485]
+libraries/ = SubResource("AnimationLibrary_xj2e6")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=804859775]
+tree_root = SubResource("AnimationNodeStateMachine_ye3so")
+anim_player = NodePath("../AnimationPlayer")
+parameters/conditions/attack = false
+parameters/conditions/idle = false
+parameters/conditions/in_air = false
+parameters/conditions/is_moving = false
+
+[connection signal="area_entered" from="sword" to="." method="_on_sword_area_entered"]
+[connection signal="body_entered" from="sword" to="." method="_on_sword_body_entered"]
+[connection signal="timeout" from="sword/Timer" to="." method="_on_timer_timeout"]

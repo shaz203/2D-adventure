@@ -1,0 +1,53 @@
+[gd_scene format=4 uid="uid://8fh6328cjsfr"]
+
+[ext_resource type="PackedScene" uid="uid://clu7giol2yjyq" path="res://Sprite/player.tscn" id="1_e32lr"]
+[ext_resource type="Texture2D" uid="uid://du3xtm1nruts6" path="res://Sprite/background.png" id="1_edujn"]
+[ext_resource type="Texture2D" uid="uid://b1hj6akrv2j0w" path="res://Sprite/tilem.png" id="3_edujn"]
+[ext_resource type="PackedScene" uid="uid://c45yttimdn8ow" path="res://Sprite/enemy_1.tscn" id="4_i5nq2"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_i5nq2"]
+texture = ExtResource("3_edujn")
+texture_region_size = Vector2i(200, 200)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-92.573715, -94.267136, 98.218445, -92.57371, 97.65396, 98.78293, -86.928986, 97.08951)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-101.6053, -99.911865, 101.04083, -101.04082, 99.911865, 100.47635, -99.3474, 98.78293)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-101.6053, -99.911865, 101.04083, -101.04082, 99.911865, 100.47635, -99.3474, 98.78293)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-99.91188, -99.3474, 99.34741, -99.3474, 100.47635, 101.04083, -98.78293, 99.91188)
+2:2/0 = 0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-101.6053, -99.911865, 101.04083, -101.04082, 99.911865, 100.47635, -99.3474, 98.78293)
+2:3/0 = 0
+2:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-101.6053, -99.911865, 101.04083, -101.04082, 99.911865, 100.47635, -99.3474, 98.78293)
+3:3/0 = 0
+3:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-101.6053, -99.911865, 101.04083, -101.04082, 99.911865, 100.47635, -99.3474, 98.78293)
+3:2/0 = 0
+3:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-101.6053, -99.911865, 101.04083, -101.04082, 99.911865, 100.47635, -99.3474, 98.78293)
+
+[sub_resource type="TileSet" id="TileSet_f38sd"]
+physics_layer_0/collision_layer = 2
+sources/1 = SubResource("TileSetAtlasSource_i5nq2")
+
+[node name="game scene" type="Node2D" unique_id=1690215001]
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1377412998]
+scroll_scale = Vector2(0.5, 1)
+scroll_offset = Vector2(-40, -156)
+repeat_size = Vector2(1100, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=156618412]
+texture_repeat = 2
+texture = ExtResource("1_edujn")
+region_enabled = true
+region_rect = Rect2(0, 0, 2200, 600)
+
+[node name="Player" parent="." unique_id=1986175439 instance=ExtResource("1_e32lr")]
+position = Vector2(-16, -133)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=215515234]
+tile_map_data = PackedByteArray("AAD//wUAAQAAAAAAAAAAAAUAAQABAAAAAAALAAUAAQAAAAAAAAAMAAUAAQABAAAAAAAXAAUAAQAAAAAAAAAYAAUAAQABAAAAAAAjAAUAAQAAAAAAAAAkAAUAAQABAAAAAAAvAAUAAQAAAAAAAAAwAAUAAQABAAAAAAA7AAUAAQAAAAAAAAA8AAUAAQABAAAAAABHAAUAAQAAAAAAAABIAAUAAQABAAAAAABTAAUAAQAAAAAAAABUAAUAAQABAAAAAABfAAUAAQAAAAAAAABgAAUAAQABAAAAAABrAAUAAQAAAAAAAABsAAUAAQABAAAAAAB3AAUAAQAAAAAAAAB4AAUAAQABAAAAAACDAAUAAQAAAAAAAACEAAUAAQABAAAAAACPAAUAAQAAAAAAAACQAAUAAQABAAAAAACbAAUAAQAAAAAAAACcAAUAAQABAAAAAACmAAUAAQAAAAAAAACnAAUAAQABAAAAAACyAAUAAQAAAAAAAACzAAUAAQABAAAAAAC+AAUAAQAAAAAAAAC/AAUAAQABAAAAAADKAAUAAQAAAAAAAADLAAUAAQABAAAAAADWAAUAAQAAAAAAAADXAAUAAQABAAAAAADiAAUAAQAAAAAAAADjAAUAAQABAAAAAADuAAUAAQAAAAAAAADvAAUAAQABAAAAAAD6AAUAAQAAAAAAAAD7AAUAAQABAAAAAAAGAQUAAQAAAAAAAAAHAQUAAQABAAAAAAASAQUAAQAAAAAAAAATAQUAAQABAAAAAAAeAQUAAQAAAAAAAAAfAQUAAQABAAAAAAAqAQUAAQAAAAAAAAArAQUAAQABAAAAAAA2AQUAAQAAAAAAAAA3AQUAAQABAAAAAAA=")
+tile_set = SubResource("TileSet_f38sd")
+
+[node name="enemy1" parent="." unique_id=1342863226 instance=ExtResource("4_i5nq2")]
+position = Vector2(317, -107)
